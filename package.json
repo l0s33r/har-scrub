@@ -1,0 +1,10 @@
+{
+  "name": "har-scrub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first HTTP Archive viewer and redaction tool",
+  "scripts": {"test": "node --test tests/core.test.js", "serve":"python3 -m http.server 4173 --bind 127.0.0.1 --directory public"},
+  "engines":{"node":">=20"},
+  "license":"MIT"
+}

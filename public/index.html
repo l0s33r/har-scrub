@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101113">
+<meta name="description" content="Inspect, filter and sanitize HAR network logs locally before sharing bug reports. Remove cookies, authorization, request and response bodies, query values and custom sensitive fields. No uploads or trackers.">
+<meta property="og:title" content="HAR/SCRUB — Inspect network traces. Leave less behind.">
+<meta property="og:description" content="Local HAR viewer, redaction preview and bug-report summaries. Inspect before sharing; no uploads or tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://l0s33r.github.io/har-scrub/">
+<meta property="og:image" content="https://l0s33r.github.io/har-scrub/social.png">
+<link rel="canonical" href="https://l0s33r.github.io/har-scrub/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<title>HAR/SCRUB — Local HAR viewer and sanitizer</title>
+</head>
+<body>
+<a class="skip" href="#import-section">Skip to HAR import</a>
+<div class="shell">
+<header class="header"><a class="brand" href="./" aria-label="HAR/SCRUB home">HAR<span>/</span>SCRUB <small>v1.0</small></a><nav aria-label="Page sections"><a href="#import-section">Workspace</a><a href="#guide">Privacy guide</a><a href="https://github.com/l0s33r/har-scrub" target="_blank" rel="noreferrer">Source ↗</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div><div class="eyebrow"><span class="led"></span> TRACE / REDACTION CONSOLE</div>
+  <h1 id="title">Inspect traces.<br><em>Leave less behind.</em></h1>
+  <p>A local HAR viewer and scrubber for QA, debugging and bug reports. See what happened, remove sensitive fields, and review what remains before you share.</p>
+  <div class="actions"><a class="button primary" href="#import-section">Open workspace ↓</a><span class="minor">No server-side processing.</span></div>
+  </div>
+  <div class="hero-graphic" aria-hidden="true">
+    <div class="graphic-head"><span>FIG 01 / TRACE FILTER</span><span>LOCAL PIPELINE</span></div>
+    <pre id="art" class="art">  input  [#######.....]   200
+         [..########..]   200
+         [...####.....]   404
+         [....########]   500
+
+           ↓ mask / prune ↓
+
+  output [++=======---]    OK
+         [....+++=====]    OK
+         [.....++=....]    OK
+         [.......++++=]    OK</pre>
+    <div class="graphic-foot"><span>NO REMOTE UPLINK</span><span class="good">● SESSION LOCAL</span></div>
+  </div>
+</section>
+<div class="feature-strip"><span><b>01</b> LOCAL FILES ONLY</span><span><b>02</b> STRICT FIELD ALLOWLIST</span><span><b>03</b> REVIEW BEFORE EXPORT</span></div>
+<section class="import-section" id="import-section" aria-labelledby="import-title">
+  <div class="section-top"><div><div class="eyebrow">00 / LOAD TRACE</div><h2 id="import-title">Bring your HAR.</h2><p>Export a HAR from your browser's network panel. Prefer the browser's sanitized export to begin with.</p></div><button class="button secondary" id="clear" type="button" disabled>Clear session ×</button></div>
+  <div class="drop" id="drop"><div class="drop-icon" aria-hidden="true">[ ↓ ]</div><div><h3>Drop a HAR or JSON file here</h3><p>Up to 25 MiB and 5,000 requests. No upload. No request replay.</p></div><div class="actions"><button type="button" class="button primary" id="open-file">Choose HAR</button><input type="file" id="file" accept=".har,.json,application/json" hidden><button type="button" class="button secondary" id="sample">Use synthetic trace</button></div></div>
+  <p id="import-status" class="status" role="status" aria-live="polite"></p>
+</section>
+<section id="workspace" hidden aria-labelledby="workspace-title">
+  <div class="section-top"><div><div class="eyebrow">01 / INSPECT</div><h2 tabindex="-1" id="workspace-title">Trace overview</h2><p>Only the rebuilt, sanitized view is displayed. Counts indicate rule operations, not verified removal of every secret.</p></div><span class="session-tag" id="session-tag">LOCAL TRACE</span></div>
+  <div class="stats" aria-label="Trace summary">
+    <article><span>REQUESTS</span><strong id="total">0</strong><small>Imported entries</small></article>
+    <article><span>ERRORS / FAILED</span><strong id="error-total">0</strong><small>HTTP 4xx/5xx or status 0</small></article>
+    <article><span>P95 DURATION</span><strong id="p95">—</strong><small id="median">Median: —</small></article>
+    <article><span>RESPONSE SIZE</span><strong id="bytes">—</strong><small id="known-sizes">Known body sizes</small></article>
+  </div>
+  <div class="workgrid">
+    <aside class="panel rules" aria-labelledby="rules-title">
+      <div class="panel-head"><span>01 / RULE ENGINE</span><span class="good">LOCAL</span></div>
+      <div class="panel-body">
+        <h3 id="rules-title">Scrub policy</h3>
+        <p class="small">Authorization, cookies, token-like headers and unknown metadata are always dropped. Edit additional rules below.</p>
+        <label for="headerMode">Header values</label>
+        <select id="headerMode"><option value="mask">Mask all remaining values (default)</option><option value="drop">Drop all headers</option><option value="safe">Keep validated structural values only</option></select>
+        <label for="queryMode">Query values</label>
+        <select id="queryMode"><option value="mask">Mask all values (default)</option><option value="drop">Drop query completely</option><option value="selective">Keep unrecognized values (higher risk)</option></select>
+        <p class="small">The selective mode is not recommended for external sharing.</p>
+        <label for="bodyMode">Request / response bodies</label>
+        <select id="bodyMode"><option value="drop">Drop bodies (default)</option><option value="shape">Keep JSON shape only, mask every value</option></select>
+        <fieldset class="toggles"><legend>Host, route and time</legend>
+          <label><input id="maskHosts" type="checkbox"> Mask hostnames and ports</label>
+          <label><input id="maskPaths" type="checkbox"> Mask entire URL paths</label>
+          <label><input id="shiftTime" type="checkbox" checked> Shift timestamps to a neutral date</label>
+        </fieldset>
+        <label for="custom-names">Additional sensitive field names</label>
+        <textarea id="custom-names" rows="3" maxlength="4000" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="x-internal-id, customer_id"></textarea>
+        <p class="small">Exact names, case-insensitive; comma or line separated. Applied to headers, query fields and supported JSON.</p>
+        <label for="custom-literals">Additional text to mask</label>
+        <textarea id="custom-literals" rows="3" maxlength="4000" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="One literal per line"></textarea>
+        <p class="small">Up to 30 terms, 2–128 characters each. Literal matching, not regular expressions. Encoded/hidden variants may be missed.</p>
+        <div class="rule-actions"><button class="button primary" type="button" id="apply">Apply scrub rules</button><button class="text-button" type="button" id="reset-rules">Reset defaults</button></div>
+        <p id="rule-status" role="status" aria-live="polite" class="small"></p>
+        <div class="rule-note"><b>Keep in mind</b><p>Hostnames, paths, field names and retained metrics can reveal personal or internal information. No tool can guarantee arbitrary HAR data is anonymous.</p></div>
+      </div>
+    </aside>
+    <div class="trace">
+      <section class="panel table-panel" aria-labelledby="requests-title">
+        <div class="panel-head"><span>02 / REQUEST INDEX</span><span id="match-count">0 MATCHES</span></div>
+        <div class="panel-body"><h3 id="requests-title">Network requests</h3>
+        <div class="filters">
+          <div class="search"><label for="search">Search sanitized endpoints</label><input id="search" type="search" placeholder="Method, status, path…" maxlength="120" autocomplete="off"></div>
+          <div><label for="status-filter">Status</label><select id="status-filter"><option value="">All statuses</option><option value="errors">Errors / failed</option><option value="0">Failed (0)</option><option value="2xx">2xx</option><option value="3xx">3xx</option><option value="4xx">4xx</option><option value="5xx">5xx</option></select></div>
+          <div><label for="method-filter">Method</label><select id="method-filter"><option value="">All methods</option></select></div>
+          <div><label for="min-duration">Min ms</label><input id="min-duration" type="number" min="0" max="2147483647" placeholder="0"></div>
+          <div><label for="sort">Sort</label><select id="sort"><option value="">Original order</option><option value="slowest">Slowest first</option><option value="largest">Largest first</option></select></div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable request table">
+          <table><thead><tr><th scope="col">Use</th><th scope="col">Request</th><th scope="col">Status</th><th scope="col">Time</th><th scope="col">Body size</th></tr></thead><tbody id="request-rows"></tbody></table>
+        </div>
+        <div id="table-empty" class="empty" hidden>No requests match these filters.</div>
+        <div class="pager"><button class="button secondary" id="prev" type="button" disabled>← Previous</button><span id="page-label">Page 1</span><button class="button secondary" id="next" type="button" disabled>Next →</button></div>
+        <label class="filter-export"><input id="filtered-export" type="checkbox"> Limit exports to requests matching current filters.</label>
+        </div>
+      </section>
+      <section class="panel detail-panel" aria-labelledby="detail-title">
+        <div class="panel-head"><span>03 / SANITIZED PREVIEW</span><span id="selected-index">NO REQUEST SELECTED</span></div>
+        <div class="panel-body"><h3 id="detail-title">Request details</h3><p id="detail-label" class="detail-label">Choose a request to inspect its sanitized fields.</p>
+        <div id="timing-breakdown" class="timing" aria-label="Timing details"></div>
+        <div id="entry-counts" class="entry-counts"></div>
+        <pre id="detail-json" class="json" tabindex="0" aria-label="Sanitized request JSON">No request selected.</pre>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="panel report-panel" aria-labelledby="report-title">
+    <div class="panel-head"><span>04 / REDACTION REPORT</span><span id="operation-total">0 OPERATIONS</span></div>
+    <div class="panel-body"><h3 id="report-title">What the rules changed</h3><p class="small">Counts cover all imported entries, including excluded requests and repeated representations of the same value. They are not a count of distinct secrets.</p><div id="redactions" class="redactions"></div></div>
+  </section>
+  <section class="panel export-panel" aria-labelledby="export-title">
+    <div class="panel-head"><span>05 / REVIEW & EXPORT</span><span id="export-count">0 INCLUDED</span></div>
+    <div class="panel-body export-grid">
+      <div><h3 id="export-title">Ready for your review?</h3><p class="warning">The output may still expose sensitive details in hostnames, URLs, names, retained values or metrics. Review every included request and the summary before sharing. No request is ever sent by this tool.</p>
+      <label class="review"><input type="checkbox" id="review"> I reviewed the sanitized output and understand it is not guaranteed anonymous.</label>
+      <div class="actions"><button class="button primary" type="button" id="download-har" disabled>Download sanitized HAR ↓</button><button class="button secondary" type="button" id="copy-summary" disabled>Copy bug summary</button><button class="button secondary" id="download-summary" type="button" disabled>Download summary</button></div>
+      <p id="export-status" role="status" aria-live="polite" class="status"></p></div>
+      <div><h3>Bug-report excerpt</h3><pre class="summary" id="bug-summary" tabindex="0" aria-label="Sanitized bug report summary"></pre></div>
+    </div>
+  </section>
+</section>
+<section class="guide" id="guide" aria-labelledby="guide-title"><div class="eyebrow">02 / TRUST BOUNDARY</div><h2 id="guide-title">Useful by design. Cautious by default.</h2>
+<div class="guide-grid">
+<article><b>01 / EXPORT</b><h3>Start with sanitized HAR</h3><p>In Chrome DevTools, open Network, record the relevant requests, then use Export HAR (sanitized). Browser versions vary. See the <a href="https://developer.chrome.com/docs/devtools/network/reference/#save-as-har" target="_blank" rel="noreferrer">official DevTools guide ↗</a>.</p></article>
+<article><b>02 / REVIEW</b><h3>Make the smallest report</h3><p>Filter errors, slow requests and methods. Exclude unrelated requests, remove bodies, mask query values and review the sanitized JSON. Only share what your recipient actually needs.</p></article>
+<article><b>03 / LIMITS</b><h3>Not an anonymity guarantee</h3><p>HAR files are sensitive even without cookies or authorization. Paths, hostnames, names and timing data may identify you. Custom redaction rules do not recognize all possible encodings or secret formats.</p></article>
+</div>
+<p class="small">Built around the <a href="https://www.softwareishard.com/blog/har-12-spec/" target="_blank" rel="noreferrer">HAR 1.2 specification ↗</a>. Every exported entry is rebuilt from supported fields; unknown metadata is dropped. The browser, device or a compromised site may still access data in memory. <a href="https://github.com/l0s33r/har-scrub/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Read the security model ↗</a></p>
+</section>
+</main>
+<footer><div><b>HAR/SCRUB</b> <span>— BY LOS33R</span><p>Independent open-source tool. No replay, upload, analytics or remote processing.</p></div><div><a href="https://github.com/l0s33r/har-scrub" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://l0s33r.github.io/l0s33r/" target="_blank" rel="noreferrer">SELF ↗</a></div></footer>
+</div>
+</body>
+</html>
