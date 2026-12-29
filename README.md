@@ -1,3 +1,5 @@
+**English** · [Русский](README.ru.md)
+
 <p align="center"><a href="https://l0s33r.github.io/har-scrub/"><img src="public/social.png" width="100%" alt="HAR/SCRUB — Inspect traces. Leave less behind."></a></p>
 
 # HAR/SCRUB
