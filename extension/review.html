@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="ui.css"><script type="module" src="review.js"></script><title>BugPack — Review evidence</title></head>
+<body><div class="review-shell"><header class="mast"><span class="brand-icon">[≡]</span><div><h1>BUG<span>PACK</span><sup>1.1</sup></h1><p class="eyebrow">02 / REVIEW &amp; EXPORT</p></div></header>
+<main><section id="empty" hidden class="panel empty-state"><h2>No stopped recording</h2><p>Return to the recorded web page and use the BugPack toolbar action to start or stop.</p></section>
+<section id="workspace" hidden><div class="summary-banner"><div><span class="status-chip"><span class="dot"></span> LOCAL RECORDING</span><h2>One bug. One pack.</h2><p id="summary"></p></div><button id="discard" class="danger" type="button">Discard recording</button></div>
+<div class="review-grid"><div>
+<section class="panel"><h3>01 / Describe the issue</h3><p>Manual context only. Obvious sensitive patterns are masked in the preview, but you must check what remains.</p>
+<label class="field">Title<input id="title" type="text" maxlength="160" placeholder="Checkout fails after applying a voucher" autocomplete="off" spellcheck="false"></label>
+<label class="field">Expected behavior<textarea id="expected" maxlength="4000" rows="3" autocomplete="off" spellcheck="false"></textarea></label>
+<label class="field">Actual behavior<textarea id="actual" maxlength="4000" rows="3" autocomplete="off" spellcheck="false"></textarea></label>
+<label class="field">Reproduction notes<textarea id="reproduction" maxlength="4000" rows="4" autocomplete="off" spellcheck="false" placeholder="Use synthetic examples; do not enter credentials."></textarea></label></section>
+<section class="panel"><h3>02 / Evidence scope</h3><p>Remove categories or individual events before export.</p>
+<label class="checkline"><input id="use-steps" type="checkbox" checked>Steps</label>
+<label class="checkline"><input id="use-network" type="checkbox" checked>Network summaries</label>
+<label class="checkline"><input id="use-diagnostics" type="checkbox" checked>Console diagnostics</label>
+<details class="evidence"><summary id="steps-label">Steps</summary><div class="evidence-list" id="steps-list"></div></details>
+<details class="evidence"><summary id="network-label">Requests</summary><div class="evidence-list" id="network-list"></div></details>
+<details class="evidence"><summary id="diagnostics-label">Diagnostics</summary><div class="evidence-list" id="diagnostics-list"></div></details>
+</section></div><div>
+<section class="panel"><h3>03 / Screenshots</h3><p class="warning">Screenshots may contain confidential pixels. They are initially excluded. Drag to permanently black out areas in this review or choose Black out all. Do not include anything you cannot safely share.</p><div class="shots" id="shots"></div></section>
+<section class="panel"><h3>04 / Final review</h3><p>These previews are the exact text files in the ZIP. Selected screenshots are flattened to PNG with the applied blackouts.</p><details open><summary>report.md</summary><pre class="preview" id="report-preview"></pre></details><details><summary>capture.json</summary><pre class="preview" id="json-preview"></pre></details>
+<label class="checkline"><input id="reviewed" type="checkbox">I reviewed the final text and each included screenshot. I understand that remaining information may identify people or systems.</label>
+<label class="checkline"><input id="delete-after" type="checkbox">Discard session after download</label>
+<div class="toolbar"><button id="download" class="primary" type="button" disabled>↓ Download BugPack ZIP</button></div><p id="status" role="status" aria-live="polite" class="notice"></p></section>
+</div></div></section><p id="error" role="alert" class="notice"></p></main><footer><span>SESSION MEMORY · NO UPLOAD</span><span>REVIEW / ZIP</span></footer></div></body></html>
