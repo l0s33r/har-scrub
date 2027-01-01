@@ -4,3 +4,6 @@
 node_modules/
 __pycache__/
 coverage/
+
+dist/
+public/bugpack-extension.zip

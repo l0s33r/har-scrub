@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#101113">
-<meta name="description" content="Inspect, filter and sanitize HAR network logs locally before sharing bug reports. Remove cookies, authorization, request and response bodies, query values and custom sensitive fields. No uploads or trackers.">
+<meta name="description" content="Inspect, filter and sanitize HAR network logs locally before sharing bug reports. Remove cookies, authorization, request and response bodies, query values and custom sensitive fields. No uploads or trackers. Optional BugPack extension for local bug report recording.">
 <meta property="og:title" content="HAR/SCRUB — Inspect network traces. Leave less behind.">
 <meta property="og:description" content="Local HAR viewer, redaction preview and bug-report summaries. Inspect before sharing; no uploads or tracking.">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <body>
 <a class="skip" href="#import-section">Skip to HAR import</a>
 <div class="shell">
-<header class="header"><a class="brand" href="./" aria-label="HAR/SCRUB home">HAR<span>/</span>SCRUB <small>v1.0</small></a><nav aria-label="Page sections"><a href="#import-section">Workspace</a><a href="#guide">Privacy guide</a><a href="https://github.com/l0s33r/har-scrub" target="_blank" rel="noreferrer">Source ↗</a></nav></header>
+<header class="header"><a class="brand" href="./" aria-label="HAR/SCRUB home">HAR<span>/</span>SCRUB <small>v1.1</small></a><nav aria-label="Page sections"><a href="#bugpack">BugPack</a><a href="#import-section">Workspace</a><a href="#guide">Privacy guide</a><a href="https://github.com/l0s33r/har-scrub" target="_blank" rel="noreferrer">Source ↗</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="title">
   <div><div class="eyebrow"><span class="led"></span> TRACE / REDACTION CONSOLE</div>
@@ -47,6 +47,15 @@
   </div>
 </section>
 <div class="feature-strip"><span><b>01</b> LOCAL FILES ONLY</span><span><b>02</b> STRICT FIELD ALLOWLIST</span><span><b>03</b> REVIEW BEFORE EXPORT</span></div>
+<section id="bugpack" class="extension-callout" aria-labelledby="bugpack-title">
+  <div><div class="eyebrow">NEW / BROWSER RECORDER</div><h2 id="bugpack-title">One bug. One pack.</h2><p>Capture a selected tab's reproduction steps, request summaries, console error categories and optional screenshots. Review and black out sensitive image regions before generating one local ZIP.</p>
+  <div class="actions"><a class="button primary" href="bugpack-extension.zip" download>Download BugPack ZIP ↓</a><a class="button secondary" href="https://github.com/l0s33r/har-scrub#bugpack--record-a-bug-review-one-zip" rel="noreferrer" target="_blank">Installation guide ↗</a></div><p class="minor">Desktop Chromium 116+ · unpacked developer-mode extension · no account or upload. The HAR workspace below works without installation.</p></div>
+  <div class="extension-graphic" aria-label="BugPack archive contents"><div class="eyebrow">LOCAL ARCHIVE / REVIEWED</div><pre> BUGPACK.ZIP
+  ├── report.md
+  ├── capture.json
+  └── screenshots/
+       └── shot-1.png</pre><span class="minor good">● URL AND LOG VALUES OMITTED</span></div>
+</section>
 <section class="import-section" id="import-section" aria-labelledby="import-title">
   <div class="section-top"><div><div class="eyebrow">00 / LOAD TRACE</div><h2 id="import-title">Bring your HAR.</h2><p>Export a HAR from your browser's network panel. Prefer the browser's sanitized export to begin with.</p></div><button class="button secondary" id="clear" type="button" disabled>Clear session ×</button></div>
   <div class="drop" id="drop"><div class="drop-icon" aria-hidden="true">[ ↓ ]</div><div><h3>Drop a HAR or JSON file here</h3><p>Up to 25 MiB and 5,000 requests. No upload. No request replay.</p></div><div class="actions"><button type="button" class="button primary" id="open-file">Choose HAR</button><input type="file" id="file" accept=".har,.json,application/json" hidden><button type="button" class="button secondary" id="sample">Use synthetic trace</button></div></div>

@@ -2,13 +2,31 @@
 
 <p align="center"><a href="https://l0s33r.github.io/har-scrub/"><img src="public/social.png" width="100%" alt="HAR/SCRUB — Inspect traces. Leave less behind."></a></p>
 
-# HAR/SCRUB
+# HAR/SCRUB + BugPack
 
 [![Test and deploy Pages](https://github.com/l0s33r/har-scrub/actions/workflows/pages.yml/badge.svg)](https://github.com/l0s33r/har-scrub/actions/workflows/pages.yml)
 
 **[Open the local HAR workspace](https://l0s33r.github.io/har-scrub/)** · [Security model](SECURITY.md)
 
 A local-first HTTP Archive viewer and scrubber by [los33r](https://github.com/l0s33r). Inspect network traces, reduce the data you share, and prepare a compact bug-report excerpt.
+
+## BugPack — record a bug, review one ZIP
+
+BugPack is the optional desktop Chromium extension in this repository. The original HAR viewer remains fully independent (no install needed).
+
+**[Download the unpacked BugPack extension](https://l0s33r.github.io/har-scrub/bugpack-extension.zip)** · [Source](extension/) · Chromium 116+
+
+1. Download and extract the ZIP. Inspect the source if desired, then open `chrome://extensions` (or `edge://extensions` in Edge).
+2. Enable Developer mode, select **Load unpacked**, and choose the extracted `bugpack-extension` folder. Pin BugPack from the extensions menu.
+3. On the web page you want to reproduce, click BugPack, select the evidence categories and **Start recording this tab**. A REC badge appears; reproduce the problem.
+4. Optionally capture up to three screenshots from that same tab. Click **Stop & review**.
+5. Add expected/actual behavior, exclude irrelevant events, and inspect the exact final Markdown and JSON. Screenshots are excluded by default: black out sensitive pixels by dragging on the preview, and explicitly include only reviewed images. Confirm review and download the ZIP.
+
+The ZIP contains `report.md`, `capture.json` and optional PNG screenshots. It is generated locally with no account, upload or third-party runtime. Routes use per-session salted aliases; clicks retain element type and sibling position only (no page text, selectors, keystrokes, entered values or form contents). Network records contain same-origin HTTP method, resource type, status, duration and failure category only. Console recording classifies warning/error/exception events into fixed categories, without retaining raw log text or objects. No headers, bodies, cookies or actual URL values are collected into the report. Manual notes undergo conservative pattern masking but remain your responsibility.
+
+Recording has a 20-minute limit, covers only the selected top-level normal HTTP(S) tab, stops on cross-origin navigation or closure, and survives service-worker suspension in browser session memory. Capture can miss requests made before recording, cross-origin requests, subframe interactions, browser-internal events and console messages that do not reach the hooks; durations may be unavailable after worker suspension. This is an evidence bundle, not a session replay or complete network log. For more detailed analysis use the separate HAR viewer.
+
+Not published to the Chrome Web Store; this ZIP is unpacked developer-mode installation, not a signed store listing. To uninstall, remove BugPack from the extensions page. To build the exact local ZIP from source: `npm run package:extension`; open `dist/bugpack-extension.zip`. See [the privacy boundary](SECURITY.md#bugpack-extension) before recording.
 
 ## Features
 

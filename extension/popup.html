@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="ui.css"><script type="module" src="popup.js"></script><title>BugPack</title></head>
+<body class="popup"><header class="mast"><span class="brand-icon">[≡]</span><div><h1>BUG<span>PACK</span><sup>1.1</sup></h1><p class="eyebrow">LOCAL REPRODUCTION KIT</p></div></header>
+<main><p class="status-chip" id="phase"><span class="dot"></span> <span id="phase-label">Ready</span></p>
+<section id="empty" hidden><h2>Catch the bug.</h2><p>Record one tab, then review a small local evidence pack. Nothing is uploaded.</p>
+<fieldset><legend>Evidence to capture</legend>
+<label class="option"><input type="checkbox" id="steps" checked><div><b>Reproduction steps</b><small>Clicks, form-change types, route aliases. No text.</small></div></label>
+<label class="option"><input type="checkbox" id="network" checked><div><b>Network requests</b><small>Same-origin method, status, timing; URLs masked.</small></div></label>
+<label class="option"><input type="checkbox" id="diagnostics" checked><div><b>Console diagnostics</b><small>Error/warning categories, not messages or values.</small></div></label>
+</fieldset><button class="primary wide" type="button" id="start">● Start recording this tab</button><p class="small">20-minute limit. Screenshots are manual and never auto-included.</p></section>
+<section id="recorded" hidden><h2 id="record-title">Recording</h2><p id="record-desc"></p>
+<div class="metrics"><article><strong id="count-steps">0</strong><span>STEPS</span></article><article><strong id="count-network">0</strong><span>REQUESTS</span></article><article><strong id="count-diagnostics">0</strong><span>ERRORS / WARN</span></article></div>
+<p id="duration" class="mono"></p><button class="secondary wide" type="button" id="shot">◉ Capture screenshot</button>
+<p class="small" id="screenshot-note">Screenshot pixels can contain private information. They must be reviewed before export.</p>
+<button class="primary wide" type="button" id="review">■ Stop &amp; review</button><button class="danger wide" type="button" id="discard">Discard recording</button></section>
+<p id="status" class="notice" role="status" aria-live="polite"></p></main><footer><span>SESSION MEMORY · NO TRACKERS</span><span>ZIP / 01</span></footer>
+</body></html>
